@@ -1,0 +1,35 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- https://github.com/jpetazzo/kubercoins?ref=kustomize
+- ingress.yaml
+replicas:
+- count: 2
+  name: hasher
+- count: 2
+  name: rng
+- count: 8
+  name: worker
+patches:
+- path: readinessprobe.json.patch
+  target:
+    kind: Deployment
+    name: (hasher|rng|webui)
+- patch: |
+    - path: /spec/type
+      op: replace
+      value: ClusterIP
+  target:
+    kind: Service
+    name: webui
+replacements:
+- sourceValue: ghcr.io/jpetazzo/dockercoins
+  targets:
+  - select:
+      kind: Deployment
+      labelSelector: "app notin (redis)"
+    fieldPaths:
+    - spec.template.spec.containers.*.image
+    options:
+      delimiter: "/"
+      index: 0

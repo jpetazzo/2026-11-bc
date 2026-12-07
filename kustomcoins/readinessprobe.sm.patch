@@ -1,0 +1,13 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hasher
+spec:
+  template:
+    spec:
+      containers:
+        - name: hasher
+          readinessProbe:
+            httpGet:
+              port: 80
+

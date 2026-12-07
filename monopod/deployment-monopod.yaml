@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: monopod
+  name: monopod
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: monopod
+  template:
+    metadata:
+      labels:
+        app: monopod
+    spec:
+      containers:
+      - image: redis
+        name: redis
+      - image: dockercoins/hasher:v0.1
+        name: hasher
+        command: ["ruby", "hasher.rb", "-o", "::", "-p", "82"]
+      - image: dockercoins/worker:v0.1
+        name: worker
+      - image: dockercoins/webui:v0.1
+        name: webui
+      - image: dockercoins/rng:v0.1
+        name: rng
+        env:
+        - name: FLASK_RUN_PORT
+          value: "81"
+
