@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "dockercoins-helm-basic.fullname" . }}
+  labels:
+    {{- include "dockercoins-helm-basic.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.service.type }}
+  ports:
+    - port: {{ .Values.service.port }}
+      targetPort: http
+      protocol: TCP
+      name: http
+  selector:
+    {{- include "dockercoins-helm-basic.selectorLabels" . | nindent 4 }}
