@@ -5,7 +5,7 @@ metadata:
     app: hasher
   name: hasher
 spec:
-  replicas: {{ .Values.scaling }}
+  replicas: {{ .Values.scaling  / 2 }}
   selector:
     matchLabels:
       app: hasher
