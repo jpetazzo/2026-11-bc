@@ -166,3 +166,5 @@ redis:
   persistence:
     enabled: false
   fullnameOverride: redis
+  auth:
+    enabled: false
