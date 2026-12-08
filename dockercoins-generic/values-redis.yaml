@@ -1,7 +1,5 @@
 image:
   repository: redis
   tag: latest
-livenessProbe: false
-readinessProbe: false
 service:
   port: 6379
