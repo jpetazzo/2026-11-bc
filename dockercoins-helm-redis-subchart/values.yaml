@@ -165,3 +165,4 @@ affinity: {}
 redis:
   persistence:
     enabled: false
+  fullnameOverride: redis
