@@ -38,7 +38,11 @@ spec:
           securityContext:
             {{- toYaml . | nindent 12 }}
           {{- end }}
-          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          {{- $defaultRepository := printf "dockercoins/%s" .Release.Name }}
+          {{- $repository := .Values.image.repository | default $defaultRepository }}
+          {{- $defaultTag := "v0.1" }}
+          {{- $tag := .Values.image.tag | default $defaultTag }}
+          image: "{{ $repository }}:{{ $tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           ports:
             - name: http
