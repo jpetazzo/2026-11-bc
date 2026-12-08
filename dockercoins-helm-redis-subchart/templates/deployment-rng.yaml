@@ -24,10 +24,10 @@ spec:
           failureThreshold: 5
           httpGet:
             port: 80
-      - image: alpine
-        name: pouet
-        command: [ sleep, "3600" ]
-        readinessProbe:
-          exec:
-            command: [ test, -f, /tmp/ready ]
+      #- image: alpine
+      #  name: pouet
+      #  command: [ sleep, "3600" ]
+      #  readinessProbe:
+      #    exec:
+      #      command: [ test, -f, /tmp/ready ]
 
