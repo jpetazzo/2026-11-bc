@@ -159,3 +159,9 @@ nodeSelector: {}
 tolerations: []
 
 affinity: {}
+
+
+
+redis:
+  persistence:
+    enabled: false
