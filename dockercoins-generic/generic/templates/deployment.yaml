@@ -61,7 +61,7 @@ spec:
               port: 80
           {{- else }}
           readinessProbe:
-            tcpScoket:
+            tcpSocket:
               port: {{ .Values.service.port }}
           {{- end }}
           {{- end }}
