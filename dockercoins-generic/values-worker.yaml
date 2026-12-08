@@ -1,1 +1,4 @@
 service: false
+readinessProbe:
+  exec:
+    command: [ "true" ]
