@@ -55,7 +55,7 @@ spec:
             {{- toYaml .Values.readinessProbe | nindent 12 }}
           {{- else }}
           {{- if .Values.service }}
-          {{- if eq .Values.service.port 80 }} # ca marche toujours pas
+          {{- if .Values.service.port | toString | eq "80" }}
           readinessProbe:
             httpGet:
               port: 80
