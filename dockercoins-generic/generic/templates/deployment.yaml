@@ -44,10 +44,12 @@ spec:
           {{- $tag := .Values.image.tag | default $defaultTag }}
           image: "{{ $repository }}:{{ $tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- if .Values.service }}
           ports:
             - name: http
               containerPort: {{ .Values.service.port }}
               protocol: TCP
+          {{- end }}
           {{- with .Values.livenessProbe }}
           livenessProbe:
             {{- toYaml . | nindent 12 }}
