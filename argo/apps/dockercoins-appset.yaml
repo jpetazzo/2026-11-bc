@@ -40,6 +40,7 @@ spec:
           releaseName: '{{.name}}'
           valueFiles:
           - '../../apps/dockercoins/values-{{.name}}.yaml'
+          - '../../apps/dockercoins/values-{{.name}}-{{.env}}.yaml'
       destination:
         server: https://kubernetes.default.svc
         namespace: 'argo-dockercoins-{{.env}}'
