@@ -30,9 +30,9 @@ spec:
         targetRevision: HEAD
         path: argo/charts/generic
         helm:
-          releaseName: {{.name}}
+          releaseName: '{{.name}}'
           valueFiles:
-          - ../../apps/dockercoins/values-{{.name}}
+          - '../../apps/dockercoins/values-{{.name}}'
       destination:
         server: https://kubernetes.default.svc
         namespace: argo-dockercoins-appset
