@@ -2,17 +2,17 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels:
-    app: blue
-  name: blue
+    app: green
+  name: green
 spec:
   replicas: 4
   selector:
     matchLabels:
-      app: blue
+      app: green
   template:
     metadata:
       labels:
-        app: blue
+        app: green
     spec:
       containers:
       - image: jpetazzo/color
