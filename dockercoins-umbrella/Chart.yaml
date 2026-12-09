@@ -1,3 +1,5 @@
+name: dockercoins
+
 dependencies:
 - name: generic
   alias: hasher
