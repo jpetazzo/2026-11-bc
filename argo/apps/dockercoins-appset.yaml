@@ -1,0 +1,39 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: dockercoins
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+  - list:
+      elements:
+      - name: hasher
+      - name: redis
+      - name: rng
+      - name: webui
+      - name: worker
+  template:
+    metadata:
+      name: 'argo-appset-dockercoins-{{.name}}'
+    spec:
+      syncPolicy:
+        automated:
+          enabled: true
+          prune: true
+          selfHeal: true
+        syncOptions:
+        - CreateNamespace=true
+      project: default
+      source:
+        repoURL: https://github.com/jpetazzo/2026-11-bc
+        targetRevision: HEAD
+        path: argo/charts/generic
+        helm:
+          releaseName: {{.name}}
+          valueFiles:
+          - ../../apps/dockercoins/values-{{.name}}
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: argo-dockercoins-appset
+
