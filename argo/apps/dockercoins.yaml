@@ -2,36 +2,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: argo-dev-green
-  namespace: argocd
-spec:
-  destination:
-    namespace: argo-dockercoins-dev
-    server: https://kubernetes.default.svc
-  project: default
-  source:
-    helm:
-      releaseName: green
-      parameters:
-      - name: image.repository
-        value: jpetazzo/color
-      - name: image.tag
-        value: latest
-    path: dockercoins-generic/generic
-    repoURL: https://github.com/jpetazzo/2026-11-bc
-    targetRevision: HEAD
-  syncPolicy:
-    automated:
-      enabled: true
-      prune: true
-      selfHeal: true
-    syncOptions:
-    - CreateNamespace=true
----
-apiVersion: argoproj.io/v1alpha1
-kind: Application
-metadata:
-  name: argo-dev-hasher
+  name: argo-dockercoins-hasher
   namespace: argocd
 spec:
   destination:
@@ -42,7 +13,7 @@ spec:
     helm:
       releaseName: hasher
       valueFiles:
-      - ../values-hasher.yaml
+      - dockercoins/values-hasher.yaml
     path: dockercoins-generic/generic
     repoURL: https://github.com/jpetazzo/2026-11-bc
     targetRevision: HEAD
@@ -57,7 +28,7 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: argo-dev-redis
+  name: argo-dockercoins-redis
   namespace: argocd
 spec:
   destination:
@@ -68,7 +39,7 @@ spec:
     helm:
       releaseName: redis
       valueFiles:
-      - ../values-redis.yaml
+      - dockercoins/values-redis.yaml
     path: dockercoins-generic/generic
     repoURL: https://github.com/jpetazzo/2026-11-bc
     targetRevision: HEAD
@@ -83,7 +54,7 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: argo-dev-rng
+  name: argo-dockercoins-rng
   namespace: argocd
 spec:
   destination:
@@ -94,7 +65,7 @@ spec:
     helm:
       releaseName: rng
       valueFiles:
-      - ../values-rng.yaml
+      - dockercoins/values-rng.yaml
     path: dockercoins-generic/generic
     repoURL: https://github.com/jpetazzo/2026-11-bc
     targetRevision: HEAD
@@ -109,7 +80,7 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: argo-dev-webui
+  name: argo-dockercoins-webui
   namespace: argocd
 spec:
   destination:
@@ -120,7 +91,7 @@ spec:
     helm:
       releaseName: webui
       valueFiles:
-      - ../values-webui.yaml
+      - dockercoins/values-webui.yaml
     path: dockercoins-generic/generic
     repoURL: https://github.com/jpetazzo/2026-11-bc
     targetRevision: HEAD
@@ -135,7 +106,7 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: argo-dev-worker
+  name: argo-dockercoins-worker
   namespace: argocd
 spec:
   destination:
@@ -146,7 +117,7 @@ spec:
     helm:
       releaseName: worker
       valueFiles:
-      - ../values-worker.yaml
+      - dockercoins/values-worker.yaml
     path: dockercoins-generic/generic
     repoURL: https://github.com/jpetazzo/2026-11-bc
     targetRevision: HEAD
