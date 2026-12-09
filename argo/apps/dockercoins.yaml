@@ -40,7 +40,7 @@ spec:
       releaseName: redis
       valueFiles:
       - dockercoins/values-redis.yaml
-    path: dockercoins-generic/generic
+    path: argo/charts/generic
     repoURL: https://github.com/jpetazzo/2026-11-bc
     targetRevision: HEAD
   syncPolicy:
@@ -66,7 +66,7 @@ spec:
       releaseName: rng
       valueFiles:
       - dockercoins/values-rng.yaml
-    path: dockercoins-generic/generic
+    path: argo/charts/generic
     repoURL: https://github.com/jpetazzo/2026-11-bc
     targetRevision: HEAD
   syncPolicy:
@@ -92,7 +92,7 @@ spec:
       releaseName: webui
       valueFiles:
       - dockercoins/values-webui.yaml
-    path: dockercoins-generic/generic
+    path: argo/charts/generic
     repoURL: https://github.com/jpetazzo/2026-11-bc
     targetRevision: HEAD
   syncPolicy:
@@ -118,7 +118,7 @@ spec:
       releaseName: worker
       valueFiles:
       - dockercoins/values-worker.yaml
-    path: dockercoins-generic/generic
+    path: argo/charts/generic
     repoURL: https://github.com/jpetazzo/2026-11-bc
     targetRevision: HEAD
   syncPolicy:
