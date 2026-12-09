@@ -2,3 +2,4 @@ service: false
 readinessProbe:
   exec:
     command: [ "true" ]
+replicaCount: 3
