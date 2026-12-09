@@ -14,7 +14,7 @@ spec:
       releaseName: hasher
       valueFiles:
       - ../../apps/dockercoins/values-hasher.yaml
-    path: charts/generic
+    path: argo/charts/generic
     repoURL: https://github.com/jpetazzo/2026-11-bc
     targetRevision: HEAD
   syncPolicy:
