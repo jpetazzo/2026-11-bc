@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argo-dev-redis
+  namespace: argocd
+spec:
+  destination:
+    namespace: argo-dockercoins-dev
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    helm:
+      releaseName: redis
+      valueFiles:
+      - ../values-redis.yaml
+    path: dockercoins-generic/generic
+    repoURL: https://github.com/jpetazzo/2026-11-bc
+    targetRevision: HEAD
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
