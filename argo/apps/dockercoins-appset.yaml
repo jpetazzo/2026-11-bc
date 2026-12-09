@@ -6,16 +6,23 @@ spec:
   goTemplate: true
   goTemplateOptions: ["missingkey=error"]
   generators:
-  - list:
-      elements:
-      - name: hasher
-      - name: redis
-      - name: rng
-      - name: webui
-      - name: worker
+    - matrix:
+        generators:
+          - list:
+              elements:
+              - name: hasher
+              - name: redis
+              - name: rng
+              - name: webui
+              - name: worker
+          - list:
+              elements:
+              - env: dev
+              - env: prod
+              - env: staging
   template:
     metadata:
-      name: 'argo-appset-dockercoins-{{.name}}'
+      name: 'argo-appset-dockercoins-{{.env}}-{{.name}}'
     spec:
       syncPolicy:
         automated:
@@ -35,5 +42,5 @@ spec:
           - '../../apps/dockercoins/values-{{.name}}.yaml'
       destination:
         server: https://kubernetes.default.svc
-        namespace: argo-dockercoins-appset
+        namespace: 'argo-dockercoins-{{.env}}'
 
