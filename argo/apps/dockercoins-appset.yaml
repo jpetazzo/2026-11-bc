@@ -41,6 +41,7 @@ spec:
           valueFiles:
           - '../../apps/dockercoins/values-{{.name}}.yaml'
           - '../../apps/dockercoins/values-{{.name}}-{{.env}}.yaml'
+          ignoreMissingValueFiles: true
       destination:
         server: https://kubernetes.default.svc
         namespace: 'argo-dockercoins-{{.env}}'
