@@ -39,7 +39,7 @@ spec:
     helm:
       releaseName: redis
       valueFiles:
-      - dockercoins/values-redis.yaml
+      - ../../apps/dockercoins/values-redis.yaml
     path: argo/charts/generic
     repoURL: https://github.com/jpetazzo/2026-11-bc
     targetRevision: HEAD
@@ -65,7 +65,7 @@ spec:
     helm:
       releaseName: rng
       valueFiles:
-      - dockercoins/values-rng.yaml
+      - ../../apps/dockercoins/values-rng.yaml
     path: argo/charts/generic
     repoURL: https://github.com/jpetazzo/2026-11-bc
     targetRevision: HEAD
@@ -91,7 +91,7 @@ spec:
     helm:
       releaseName: webui
       valueFiles:
-      - dockercoins/values-webui.yaml
+      - ../../apps/dockercoins/values-webui.yaml
     path: argo/charts/generic
     repoURL: https://github.com/jpetazzo/2026-11-bc
     targetRevision: HEAD
@@ -117,7 +117,7 @@ spec:
     helm:
       releaseName: worker
       valueFiles:
-      - dockercoins/values-worker.yaml
+      - ../../apps/dockercoins/values-worker.yaml
     path: argo/charts/generic
     repoURL: https://github.com/jpetazzo/2026-11-bc
     targetRevision: HEAD
