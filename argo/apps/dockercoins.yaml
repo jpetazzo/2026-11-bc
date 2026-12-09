@@ -13,8 +13,8 @@ spec:
     helm:
       releaseName: hasher
       valueFiles:
-      - /repo/argo/apps/dockercoins/values-hasher.yaml
-    path: dockercoins-generic/generic
+      - ../../apps/dockercoins/values-hasher.yaml
+    path: charts/generic
     repoURL: https://github.com/jpetazzo/2026-11-bc
     targetRevision: HEAD
   syncPolicy:
