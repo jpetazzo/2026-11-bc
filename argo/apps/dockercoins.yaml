@@ -1,0 +1,159 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argo-dev-green
+  namespace: argocd
+spec:
+  destination:
+    namespace: argo-dockercoins-dev
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    helm:
+      releaseName: green
+      parameters:
+      - name: image.repository
+        value: jpetazzo/color
+      - name: image.tag
+        value: latest
+    path: dockercoins-generic/generic
+    repoURL: https://github.com/jpetazzo/2026-11-bc
+    targetRevision: HEAD
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argo-dev-hasher
+  namespace: argocd
+spec:
+  destination:
+    namespace: argo-dockercoins-dev
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    helm:
+      releaseName: hasher
+      valueFiles:
+      - ../values-hasher.yaml
+    path: dockercoins-generic/generic
+    repoURL: https://github.com/jpetazzo/2026-11-bc
+    targetRevision: HEAD
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argo-dev-redis
+  namespace: argocd
+spec:
+  destination:
+    namespace: argo-dockercoins-dev
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    helm:
+      releaseName: redis
+      valueFiles:
+      - ../values-redis.yaml
+    path: dockercoins-generic/generic
+    repoURL: https://github.com/jpetazzo/2026-11-bc
+    targetRevision: HEAD
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argo-dev-rng
+  namespace: argocd
+spec:
+  destination:
+    namespace: argo-dockercoins-dev
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    helm:
+      releaseName: rng
+      valueFiles:
+      - ../values-rng.yaml
+    path: dockercoins-generic/generic
+    repoURL: https://github.com/jpetazzo/2026-11-bc
+    targetRevision: HEAD
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argo-dev-webui
+  namespace: argocd
+spec:
+  destination:
+    namespace: argo-dockercoins-dev
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    helm:
+      releaseName: webui
+      valueFiles:
+      - ../values-webui.yaml
+    path: dockercoins-generic/generic
+    repoURL: https://github.com/jpetazzo/2026-11-bc
+    targetRevision: HEAD
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argo-dev-worker
+  namespace: argocd
+spec:
+  destination:
+    namespace: argo-dockercoins-dev
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    helm:
+      releaseName: worker
+      valueFiles:
+      - ../values-worker.yaml
+    path: dockercoins-generic/generic
+    repoURL: https://github.com/jpetazzo/2026-11-bc
+    targetRevision: HEAD
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
