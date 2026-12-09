@@ -38,7 +38,7 @@ spec:
           securityContext:
             {{- toYaml . | nindent 12 }}
           {{- end }}
-          {{- $defaultRepository := printf "dockercoins/%s" .Release.Name }}
+          {{- $defaultRepository := printf "dockercoins/%s" .Chart.Name }}
           {{- $repository := .Values.image.repository | default $defaultRepository }}
           {{- $defaultTag := "v0.1" }}
           {{- $tag := .Values.image.tag | default $defaultTag }}
