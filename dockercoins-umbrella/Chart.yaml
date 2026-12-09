@@ -4,11 +4,16 @@ version: 0.0.1
 dependencies:
 - name: generic
   alias: hasher
+  version: "*"
 - name: generic
   alias: redis
+  version: "*"
 - name: generic
   alias: rng
+  version: "*"
 - name: generic
   alias: webui
+  version: "*"
 - name: generic
   alias: worker
+  version: "*"
