@@ -1,0 +1,11 @@
+dependencies:
+- name: generic
+  alias: hasher
+- name: generic
+  alias: redis
+- name: generic
+  alias: rng
+- name: generic
+  alias: webui
+- name: generic
+  alias: worker
