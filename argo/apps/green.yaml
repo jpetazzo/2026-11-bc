@@ -1,15 +1,15 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: argo-dev-blue
+  name: argo-dev-green
   namespace: argocd
 spec:
   destination:
-    namespace: argo-dev-blue
+    namespace: argo-dev-green
     server: https://kubernetes.default.svc
   project: default
   source:
-    path: argo/apps/blue
+    path: argo/apps/green
     repoURL: https://github.com/jpetazzo/2026-11-bc
     targetRevision: HEAD
   syncPolicy:
